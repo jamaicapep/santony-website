@@ -140,6 +140,15 @@ input[type=file]{min-height:44px;padding:8px 0}
 #screen{scroll-margin-top:96px}
 footer.site{background:#fff;border-top:1px solid var(--line);padding:26px 18px;text-align:center;color:#3d5566}
 footer.site .serif{color:var(--blue);font-weight:800;font-size:19px}
+.steps{padding-left:22px}.steps li{margin:8px 0}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.formgrid label,#pepProof legend{display:block;font-weight:700;margin-bottom:5px}
+.formgrid input,.formgrid select{width:100%;font:inherit;min-height:46px;padding:9px 11px;border:1.5px solid #9eb5a6;border-radius:10px;background:#fff;color:var(--ink)}
+#pepProof{border:1.5px dashed #9eb5a6;border-radius:12px;padding:6px 14px 4px;margin:14px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#pepMessage{font-weight:700;min-height:1.5em}
+#pepMessage.formerror{color:#b3261e}
+#pepMessage.formok{color:var(--green)}
 @media(max-width:640px){
   header.site{position:static}
   #screen{scroll-margin-top:12px}
@@ -261,7 +270,61 @@ footer.site .serif{color:var(--blue);font-weight:800;font-size:19px}
       </div>
     </section>
 
-    <section class="panel" id="unlock"><span class="tag">Full PEPSMART assessment</span><h2>Unlock the full assessment</h2><p>This free preview has <b>10 sample questions</b>. The full paid PEPSMART assessment (Entering Grade 3: 60 questions; Grade 4: 75; Grade 5: 90; Grade 6: 100) with the complete individual learning profile, strengths and learning gaps, personalised next steps, tutor review and printable report is released by SanTony after payment is confirmed. It is not open on this public page.</p><p>Please email us at <a href="mailto:santony@jamaicapep.com?subject=PEPSMART%20full%20assessment">santony@jamaicapep.com</a>, call us on <a href="tel:+18765448709">876-544-8709</a> or message us on WhatsApp at <a href="https://wa.me/18768324969?text=Hello%20SanTony%2C%20I%20would%20like%20the%20full%20PEPSMART%20assessment." target="_blank" rel="noopener">876-832-4969</a> and the team will confirm everything for you.</p><div class="row"><a class="btn2" href="mailto:santony@jamaicapep.com?subject=PEPSMART%20full%20assessment">Email SanTony</a><a class="btn2" href="tel:+18765448709">Call 876-544-8709</a><a class="btn2" href="https://wa.me/18768324969?text=Hello%20SanTony%2C%20I%20would%20like%20the%20full%20PEPSMART%20assessment." target="_blank" rel="noopener">WhatsApp 876-832-4969</a></div></section>
+<section class="panel" id="unlock"><span class="tag">Full PEPSMART assessment</span><h2>Unlock the full assessment</h2>
+    <p>This free preview has <b>10 sample questions</b>. The full paid PEPSMART assessment (Entering Grade 3: 60 questions; Grade 4: 75; Grade 5: 90; Grade 6: 100) with the complete individual learning profile, strengths and learning gaps, personalised next steps, tutor review and printable report is released by SanTony after payment is confirmed. It is not open on this public page.</p>
+    <h3>How to register and pay</h3>
+    <ol class="steps">
+      <li><b>Register below</b> with your name, your email or phone/WhatsApp number, your child's name and the grade your child is entering.</li>
+      <li><b>SanTony emails you the payment details.</b> Payment is by Bank transfer, Lynk or Card (WiPay) — the details are sent to you by email, so please give an email address if you can.</li>
+      <li><b>Pay, then send your proof of payment</b> — come back to this form and give the payment reference or transaction number (registering again with the same email or phone number and child adds the proof to your registration), or reply to SanTony's email with a screenshot of the payment.</li>
+      <li><b>Your child's access code is emailed to you</b> after SanTony verifies the payment. The code works once, for your child, with the child's name and the email or phone number you registered with.</li>
+    </ol>
+    <p>If you have already paid after speaking with SanTony, tick <b>“I have already paid”</b> and give your payment reference as your proof of payment.</p>
+    <form id="pepRegister" novalidate>
+      <div class="formgrid">
+        <div><label for="pepParentName">Parent's full name *</label><input id="pepParentName" name="parentName" type="text" autocomplete="name" maxlength="80" required></div>
+        <div><label for="pepChildName">Child's full name *</label><input id="pepChildName" name="childName" type="text" maxlength="80" required></div>
+        <div><label for="pepEmail">Email address (preferred — your code is emailed)</label><input id="pepEmail" name="parentEmail" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></div>
+        <div><label for="pepPhone">Phone / WhatsApp number</label><input id="pepPhone" name="parentPhone" type="tel" autocomplete="tel" maxlength="40" placeholder="876-000-0000"></div>
+        <div><label for="pepGrade">Grade your child is entering *</label>
+          <select id="pepGrade" name="gradeEntering" required>
+            <option value="">Choose a grade</option>
+            <option value="3">Entering Grade 3</option>
+            <option value="4">Entering Grade 4</option>
+            <option value="5">Entering Grade 5</option>
+            <option value="6">Entering Grade 6</option>
+          </select></div>
+        <div><label for="pepMethod">How will you pay? *</label>
+          <select id="pepMethod" name="paymentMethod" required>
+            <option value="">Choose a payment method</option>
+            <option>Bank transfer</option>
+            <option>Lynk</option>
+            <option>Card (WiPay)</option>
+          </select></div>
+      </div>
+      <p class="muted">Give your email address, your phone/WhatsApp number, or both — SanTony needs at least one way to reach you, and email is preferred because we communicate by email.</p>
+      <label class="choice"><input type="checkbox" id="pepAlreadyPaid"><span><b>I have already paid</b> — my proof of payment is below.</span></label>
+      <fieldset id="pepProof">
+        <legend><b>Proof of payment</b> <span class="muted">(only if you have already paid)</span></legend>
+        <div class="formgrid">
+          <div><label for="pepReference">Payment reference / transaction number</label><input id="pepReference" name="paymentReference" type="text" maxlength="120"></div>
+          <div><label for="pepSender">Name the payment was sent from</label><input id="pepSender" name="paymentSenderName" type="text" maxlength="80"></div>
+          <div><label for="pepAmount">Amount paid (as it shows on your proof)</label><input id="pepAmount" name="paymentAmount" type="text" maxlength="40"></div>
+          <div><label for="pepDate">Date of payment</label><input id="pepDate" name="paymentDate" type="date"></div>
+        </div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>Company website<input id="pepCompanyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p class="muted">Your details are used only to arrange your child's PEPSMART assessment and to contact you about it.</p>
+      <div class="row"><button type="submit" id="pepSubmit">Register for the full assessment</button></div>
+      <p id="pepMessage" role="status" aria-live="polite"></p>
+      <div id="pepFallback" class="notice" hidden>
+        <p><b>Your registration could not be sent from this page.</b> Please tap the button below — it opens an email to SanTony with everything you typed, ready for you to send, so your registration still reaches us.</p>
+        <div class="row"><a class="btn2" id="pepFallbackMail" href="mailto:santony@jamaicapep.com?subject=PEPSMART%20registration">Email my registration to SanTony</a></div>
+      </div>
+    </form>
+    <p>Please email us at <a href="mailto:santony@jamaicapep.com?subject=PEPSMART%20full%20assessment">santony@jamaicapep.com</a>, call us on <a href="tel:+18765448709">876-544-8709</a> or message us on WhatsApp at <a href="https://wa.me/18768324969?text=Hello%20SanTony%2C%20I%20would%20like%20the%20full%20PEPSMART%20assessment." target="_blank" rel="noopener">876-832-4969</a> and the team will confirm everything for you.</p>
+    <div class="row"><a class="btn2" href="mailto:santony@jamaicapep.com?subject=PEPSMART%20full%20assessment">Email SanTony</a><a class="btn2" href="tel:+18765448709">Call 876-544-8709</a><a class="btn2" href="https://wa.me/18768324969?text=Hello%20SanTony%2C%20I%20would%20like%20the%20full%20PEPSMART%20assessment." target="_blank" rel="noopener">WhatsApp 876-832-4969</a></div>
+    </section>
     <div id="screen" aria-live="off"></div>
     <div id="status" class="muted" role="status" aria-live="polite"></div>
 
@@ -355,6 +418,109 @@ document.addEventListener('click',e=>{
 });
 if(location.hash==='#pepsmart')showView('smart');
 
+</script>
+<script>
+'use strict';
+/* PEPSMART paid registration (2026-12-16): posts the form to the
+   board server's registerPepsmart action. No price and no payment
+   details stand on this page — SanTony emails them after the parent
+   registers, the parent pays and sends proof, and the child's
+   one-time access code is emailed after the payment is verified.
+   If the post cannot be made, the parent is offered a ready-written
+   email carrying every field, so the registration still reaches
+   SanTony. */
+(function(){
+  var form=document.getElementById('pepRegister');
+  if(!form)return;
+  var msg=document.getElementById('pepMessage');
+  var submit=document.getElementById('pepSubmit');
+  var fallback=document.getElementById('pepFallback');
+  var fallbackMail=document.getElementById('pepFallbackMail');
+  function val(id){return document.getElementById(id).value.trim();}
+  function fields(){
+    return {
+      parentName:val('pepParentName'),
+      parentEmail:val('pepEmail'),
+      parentPhone:val('pepPhone'),
+      childName:val('pepChildName'),
+      gradeEntering:Number(val('pepGrade'))||0,
+      paymentMethod:val('pepMethod'),
+      alreadyPaid:document.getElementById('pepAlreadyPaid').checked,
+      paymentReference:val('pepReference'),
+      paymentSenderName:val('pepSender'),
+      paymentAmount:val('pepAmount'),
+      paymentDate:val('pepDate'),
+      companyWebsite:val('pepCompanyWebsite')
+    };
+  }
+  function problem(f){
+    if(!f.parentName)return "Please give the parent's full name.";
+    if(!f.childName)return "Please give your child's full name.";
+    if(!f.parentEmail&&!f.parentPhone)return 'Please give your email address or your phone/WhatsApp number, so SanTony can email you the payment details and your child\u2019s access code. Email is preferred.';
+    if(f.parentEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.parentEmail))return 'That email address does not look complete — please check it.';
+    if(![3,4,5,6].includes(f.gradeEntering))return 'Please choose the grade your child is entering (Grade 3, 4, 5 or 6).';
+    if(!f.paymentMethod)return 'Please choose how you will pay: Bank transfer, Lynk or Card (WiPay).';
+    if(f.alreadyPaid&&!f.paymentReference)return 'You said you have already paid — please give the payment reference or transaction number as your proof of payment, or reply to SanTony\u2019s email with a screenshot of the payment.';
+    return '';
+  }
+  function mailtoFor(f){
+    var lines=[
+      'Hello SanTony,',
+      '',
+      'I would like to register my child for the full PEPSMART AI \u2014 Student Entry Assessment.',
+      '',
+      "Parent's name: "+f.parentName,
+      'Email: '+(f.parentEmail||'\u2014'),
+      'Phone/WhatsApp: '+(f.parentPhone||'\u2014'),
+      "Child's name: "+f.childName,
+      'Grade entering: Grade '+f.gradeEntering,
+      'Payment method: '+f.paymentMethod,
+      'Already paid: '+(f.alreadyPaid?'Yes':'No \u2014 please email me the payment details'),
+      'Payment reference / transaction number: '+(f.paymentReference||'\u2014'),
+      'Name payment was sent from: '+(f.paymentSenderName||'\u2014'),
+      'Amount paid: '+(f.paymentAmount||'\u2014'),
+      'Date of payment: '+(f.paymentDate||'\u2014'),
+      '',
+      'Thank you.'
+    ];
+    return 'mailto:santony@jamaicapep.com?subject='+encodeURIComponent('PEPSMART registration \u2014 '+f.childName+', entering Grade '+f.gradeEntering)+'&body='+encodeURIComponent(lines.join('\n'));
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=fields();
+    var bad=problem(f);
+    fallback.hidden=true;
+    if(bad){msg.textContent=bad;msg.className='formerror';return;}
+    msg.textContent='Sending your registration\u2026';msg.className='';
+    submit.disabled=true;
+    fetch('https://live.santony.jamaicapep.com/actions',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({action:'registerPepsmart',args:f})
+    }).then(function(res){
+      return res.json().catch(function(){return null;}).then(function(data){
+        if(!res.ok||!data)throw new Error('send failed');
+        return data;
+      });
+    }).then(function(data){
+      submit.disabled=false;
+      if(data.ok){
+        msg.textContent=data.message+(data.reference?' Your registration reference is '+data.reference+' \u2014 please quote it in every email.':'');
+        msg.className='formok';
+        form.reset();
+      }else{
+        msg.textContent=data.message||'Your registration could not be received. Please check the form and try again.';
+        msg.className='formerror';
+      }
+    }).catch(function(){
+      submit.disabled=false;
+      msg.textContent='';
+      fallbackMail.href=mailtoFor(f);
+      fallback.hidden=false;
+      fallback.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
 </script>
 </body>
 </html>
