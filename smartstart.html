@@ -416,7 +416,7 @@ document.addEventListener('click',e=>{
   const go=e.target.closest('[data-start-grade]');
   if(go){showView('smart');start(go.dataset.startGrade);return;}
 });
-if(location.hash==='#pepsmart')showView('smart');
+showView('smart'); /* PEPSMART page: land here even without #pepsmart */
 
 </script>
 <script>
