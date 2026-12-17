@@ -279,6 +279,7 @@ footer.site .serif{color:var(--blue);font-weight:800;font-size:19px}
       <li><b>SanTony emails you the payment details.</b> Payment is by Bank transfer, Lynk or Card (WiPay) — the details are sent to you by email, so please give an email address if you can.</li>
       <li><b>Pay, then send your proof of payment</b> — come back to this form and give the payment reference or transaction number (registering again with the same email or phone number and child adds the proof to your registration), or reply to SanTony's email with a screenshot of the payment.</li>
       <li><b>Your child's access code is emailed to you</b> after SanTony verifies the payment. The code works once, for your child, with the child's name and the email or phone number you registered with.</li>
+      <li><b>Start the assessment on the SanTony board:</b> open the <a href="https://live.santony.jamaicapep.com/?pepsmart=1">PEPSMART assessment page</a> and enter your child's name, the email or phone number you registered with, and the one-time code.</li>
     </ol>
     <p>If you have already paid after speaking with SanTony, tick <b>“I have already paid”</b> and give your payment reference as your proof of payment.</p>
     <form id="pepRegister" novalidate>
@@ -417,7 +418,7 @@ document.addEventListener('click',e=>{
   const go=e.target.closest('[data-start-grade]');
   if(go){showView('smart');start(go.dataset.startGrade);return;}
 });
-if(location.hash==='#pepsmart')showView('smart');
+if(location.hash==='#pepsmart'||location.pathname.endsWith('pepsmart.html')||location.pathname.endsWith('smartstart.html'))showView('smart');
 
 </script>
 <script>
