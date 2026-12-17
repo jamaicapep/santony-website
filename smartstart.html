@@ -272,6 +272,7 @@ footer.site .serif{color:var(--blue);font-weight:800;font-size:19px}
 
 <section class="panel" id="unlock"><span class="tag">Full PEPSMART assessment</span><h2>Unlock the full assessment</h2>
     <p>This free preview has <b>10 sample questions</b>. The full paid PEPSMART assessment (Entering Grade 3: 60 questions; Grade 4: 75; Grade 5: 90; Grade 6: 100) with the complete individual learning profile, strengths and learning gaps, personalised next steps, tutor review and printable report is released by SanTony after payment is confirmed. It is not open on this public page.</p>
+    <div class="feat" style="margin:14px 0"><b>Mapped to Jamaica's National Standards Curriculum.</b> Every PEPSMART question is mapped to a specific objective in the Ministry of Education, Youth and Information's National Standards Curriculum (NSC) for the grade your child is completing and the grade your child is entering — Language Arts, Mathematics, Science, Social Studies and Integrated Studies, with critical-thinking questions mapped to the curriculum objectives they draw on. Your child's report therefore names the exact curriculum objectives where your child is strong and where practice is needed next, so SanTony teaching can start from evidence, not guesswork.<br><br>Curriculum objectives © Ministry of Education, Youth and Information, Jamaica — National Standards Curriculum Guides, Grades 2–6. Source: <a href="https://pep.moey.gov.jm/2018/09/30/the-national-standards-curriculum/">pep.moey.gov.jm</a></div>
     <h3>How to register and pay</h3>
     <ol class="steps">
       <li><b>Register below</b> with your name, your email or phone/WhatsApp number, your child's name and the grade your child is entering.</li>
@@ -416,7 +417,7 @@ document.addEventListener('click',e=>{
   const go=e.target.closest('[data-start-grade]');
   if(go){showView('smart');start(go.dataset.startGrade);return;}
 });
-showView('smart'); /* PEPSMART page: land here even without #pepsmart */
+if(location.hash==='#pepsmart')showView('smart');
 
 </script>
 <script>
