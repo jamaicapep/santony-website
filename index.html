@@ -1197,6 +1197,40 @@ html{scroll-padding-top:104px}
 .page-nav-all:hover{border-color:var(--orange);color:var(--orange-dark)}
 .page-nav-link[hidden]{display:none}
 @media (max-width:720px){.page-nav-in{flex-wrap:wrap}.page-nav-link{max-width:none}.page-nav-all{order:3;width:100%;justify-content:center}}
+
+/* Slim Christmas greeting banner (approved on Muse board 2026-12-25) */
+.christmas-banner-wrap{padding-top:12px}
+.christmas-banner{overflow:hidden;border-radius:16px;background:#123f2e;color:#fdf6e3;box-shadow:0 1px 3px rgba(18,63,46,.25);outline:1px solid #c9a227}
+.christmas-banner-bar{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.christmas-banner-logo{height:32px;width:40px;flex:none;border-radius:8px;background:#fff;object-fit:contain;padding:2px;outline:1px solid #c9a227}
+.christmas-banner-text{min-width:0;flex:1}
+.christmas-banner-text h2{font-family:var(--font-ui);font-size:13px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#fdf6e3;margin:0}
+.christmas-banner-text p{font-size:11px;line-height:1.25;font-weight:700;color:#e8c766;margin:0}
+.christmas-banner-chars{display:none;flex:none;align-items:flex-end;gap:4px}
+.christmas-banner-chars img{width:auto;object-fit:contain}
+.christmas-banner-chars .cb-side{height:36px}
+.christmas-banner-chars .cb-ackee{height:40px}
+.christmas-banner-read{flex:none;max-width:4.6rem;border:1px solid rgba(253,246,227,.7);border-radius:999px;background:#c9a227;color:#123f2e;font-family:var(--font-ui);font-size:10px;line-height:1.25;font-weight:800;padding:6px 8px;cursor:pointer;text-align:center}
+.christmas-banner-dismiss{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(253,246,227,.9);font-size:12px;font-weight:700;cursor:pointer}
+.christmas-banner-full{border-top:1px solid rgba(201,162,39,.4);padding:12px 16px}
+.christmas-banner-full-in{max-width:42rem;margin:0 auto;text-align:center;font-size:14px;line-height:1.65}
+.christmas-banner-full-in p{margin:0 0 10px}
+.christmas-banner-full-in p:last-child{margin-bottom:0}
+.christmas-banner-full-title{font-family:var(--font-ui);font-size:16px;font-weight:800}
+.christmas-banner-vision{font-family:var(--font-ui);font-weight:800;letter-spacing:.02em;color:#e8c766}
+@media (min-width:480px){.christmas-banner-chars{display:flex}}
+@media (min-width:640px){
+ .christmas-banner-bar{gap:12px;padding:8px 16px}
+ .christmas-banner-logo{height:44px;width:64px}
+ .christmas-banner-text h2{font-size:18px}
+ .christmas-banner-text p{font-size:14px}
+ .christmas-banner-chars .cb-side{height:40px}
+ .christmas-banner-chars .cb-ackee{height:44px}
+ .christmas-banner-read{max-width:none;padding:6px 16px;font-size:14px;white-space:nowrap}
+ .christmas-banner-full{padding:12px 24px}
+ .christmas-banner-full-in{font-size:15px}
+ .christmas-banner-full-title{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -1244,6 +1278,36 @@ html{scroll-padding-top:104px}
     </nav>
   </div>
 </header>
+
+
+<div class="wrap christmas-banner-wrap">
+  <section class="christmas-banner" id="christmasBanner" aria-label="Christmas greeting" data-christmas-banner="slim">
+    <div class="christmas-banner-bar">
+      <img class="christmas-banner-logo" src="assets/asset-001-a1c722e66b7d.png" alt="St. Anthony&rsquo;s Learning Transitions (SanTony) logo" />
+      <div class="christmas-banner-text">
+        <h2>&#127876; Merry Christmas from SanTony</h2>
+        <p>Every Child. Every Mind. Every Possibility.</p>
+      </div>
+      <div class="christmas-banner-chars" aria-hidden="true">
+        <img class="cb-side" src="assets/asset-005-9b4dc52fca53.png" alt="" />
+        <img class="cb-ackee" src="assets/asset-004-6d0c233ef2f1.png" alt="" />
+        <img class="cb-side" src="assets/asset-006-a2ab85c68260.png" alt="" />
+      </div>
+      <button type="button" class="christmas-banner-read" id="christmasBannerRead" aria-expanded="false" aria-controls="christmasBannerFull" aria-label="Read the full Christmas greeting">Read the greeting</button>
+      <button type="button" class="christmas-banner-dismiss" id="christmasBannerDismiss" aria-label="Dismiss Christmas greeting">&#10005;</button>
+    </div>
+    <div class="christmas-banner-full" id="christmasBannerFull" hidden>
+      <div class="christmas-banner-full-in">
+        <p class="christmas-banner-full-title">&#127876; Merry Christmas from St. Anthony&rsquo;s Learning Transitions (SanTony) &#127876;</p>
+        <p>Dear SanTony parents and students,</p>
+        <p>Warm greetings in this blessed Christmas season. As we celebrate the birth of Jesus Christ, we give thanks for every child, every parent and every family who learns and grows with us.</p>
+        <p>May your Christmas be filled with faith, love, peace and joy, and may the New Year open fresh possibilities for every young mind.</p>
+        <p class="christmas-banner-vision">Every Child. Every Mind. Every Possibility.</p>
+        <p>With gratitude and Christmas blessings,<br />Miss Ackee, Patty and Dumplin&rsquo;<br />St. Anthony&rsquo;s Learning Transitions (SanTony)<br />Nurturing Faith. Inspiring Learning. Building Character.</p>
+      </div>
+    </div>
+  </section>
+</div>
 
 <main id="main">
 <!-- HERO -->
@@ -7148,6 +7212,28 @@ Support I am interested in: —</pre>
   });
   window.addEventListener('blur', function(){
     targetX = 0; targetY = 0; kick();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='santony-christmas-greeting-2026-slim-dismissed';
+  var banner=document.getElementById('christmasBanner');
+  if(!banner) return;
+  try{ if(window.localStorage.getItem(KEY)==='1'){ banner.parentNode.style.display='none'; return; } }catch(e){}
+  var read=document.getElementById('christmasBannerRead');
+  var full=document.getElementById('christmasBannerFull');
+  read.addEventListener('click',function(){
+    var open=full.hidden;
+    full.hidden=!open;
+    read.textContent=open?'Show less':'Read the greeting';
+    read.setAttribute('aria-expanded',open?'true':'false');
+    read.setAttribute('aria-label',open?'Show less of the Christmas greeting':'Read the full Christmas greeting');
+  });
+  document.getElementById('christmasBannerDismiss').addEventListener('click',function(){
+    banner.parentNode.style.display='none';
+    try{ window.localStorage.setItem(KEY,'1'); }catch(e){}
   });
 })();
 </script>
