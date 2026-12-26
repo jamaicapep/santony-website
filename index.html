@@ -1198,39 +1198,32 @@ html{scroll-padding-top:104px}
 .page-nav-link[hidden]{display:none}
 @media (max-width:720px){.page-nav-in{flex-wrap:wrap}.page-nav-link{max-width:none}.page-nav-all{order:3;width:100%;justify-content:center}}
 
-/* Slim Christmas greeting banner (approved on Muse board 2026-12-25) */
-.christmas-banner-wrap{padding-top:12px}
-.christmas-banner{overflow:hidden;border-radius:16px;background:#123f2e;color:#fdf6e3;box-shadow:0 1px 3px rgba(18,63,46,.25);outline:1px solid #c9a227}
-.christmas-banner-bar{display:flex;align-items:center;gap:8px;padding:8px 10px}
-.christmas-banner-logo{height:32px;width:40px;flex:none;border-radius:8px;background:#fff;object-fit:contain;padding:2px;outline:1px solid #c9a227}
-.christmas-banner-text{min-width:0;flex:1}
-.christmas-banner-text h2{font-family:var(--font-ui);font-size:13px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#fdf6e3;margin:0}
-.christmas-banner-text p{font-size:11px;line-height:1.25;font-weight:700;color:#e8c766;margin:0}
-.christmas-banner-chars{display:none;flex:none;align-items:flex-end;gap:4px}
-.christmas-banner-chars img{width:auto;object-fit:contain}
-.christmas-banner-chars .cb-side{height:36px}
-.christmas-banner-chars .cb-ackee{height:40px}
-.christmas-banner-read{flex:none;max-width:4.6rem;border:1px solid rgba(253,246,227,.7);border-radius:999px;background:#c9a227;color:#123f2e;font-family:var(--font-ui);font-size:10px;line-height:1.25;font-weight:800;padding:6px 8px;cursor:pointer;text-align:center}
-.christmas-banner-dismiss{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(253,246,227,.9);font-size:12px;font-weight:700;cursor:pointer}
-.christmas-banner-full{border-top:1px solid rgba(201,162,39,.4);padding:12px 16px}
-.christmas-banner-full-in{max-width:42rem;margin:0 auto;text-align:center;font-size:14px;line-height:1.65}
-.christmas-banner-full-in p{margin:0 0 10px}
-.christmas-banner-full-in p:last-child{margin-bottom:0}
-.christmas-banner-full-title{font-family:var(--font-ui);font-size:16px;font-weight:800}
-.christmas-banner-vision{font-family:var(--font-ui);font-weight:800;letter-spacing:.02em;color:#e8c766}
-@media (min-width:480px){.christmas-banner-chars{display:flex}}
-@media (min-width:640px){
- .christmas-banner-bar{gap:12px;padding:8px 16px}
- .christmas-banner-logo{height:44px;width:64px}
- .christmas-banner-text h2{font-size:18px}
- .christmas-banner-text p{font-size:14px}
- .christmas-banner-chars .cb-side{height:40px}
- .christmas-banner-chars .cb-ackee{height:44px}
- .christmas-banner-read{max-width:none;padding:6px 16px;font-size:14px;white-space:nowrap}
- .christmas-banner-full{padding:12px 24px}
- .christmas-banner-full-in{font-size:15px}
- .christmas-banner-full-title{font-size:18px}
-}
+/* Slim animated Boxing Day banner (approved on Muse 2026-12-26) */
+.boxing-banner-wrap{padding-top:12px}
+@keyframes boxing-shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes boxing-sparkle-float{0%,100%{transform:translateY(0) rotate(0deg);opacity:.55}50%{transform:translateY(-4px) rotate(24deg);opacity:1}}
+@keyframes boxing-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.boxing-banner{position:relative;overflow:hidden;border-radius:16px;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);outline:1px solid #f0a81c;background:linear-gradient(110deg,#2447a8 0%,#4169e1 18%,#17573f 42%,#b63f08 68%,#e8590c 84%,#2447a8 100%);background-size:220% 100%;animation:boxing-shimmer 9s ease-in-out infinite}
+.boxing-sparkle{position:absolute;pointer-events:none;animation:boxing-sparkle-float 2.8s ease-in-out infinite;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.boxing-banner-bar{position:relative;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.boxing-banner-logo{height:32px;width:40px;flex:none;border-radius:8px;background:#fff;object-fit:contain;padding:2px;outline:1px solid #f0a81c}
+.boxing-banner-text{min-width:0;flex:1}
+.boxing-banner-text h2{font-family:var(--font-ui);font-size:13px;line-height:1.25;font-weight:800;letter-spacing:.02em;color:#fff;margin:0;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.boxing-banner-text p{font-size:11px;line-height:1.25;font-weight:700;color:#ffd98a;margin:0;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.boxing-banner-chars{display:none;flex:none;align-items:flex-end;gap:4px}
+.boxing-banner-chars img{width:auto;object-fit:contain;animation:boxing-bob 3.2s ease-in-out infinite}
+.boxing-banner-chars .cb-side{height:36px}.boxing-banner-chars .cb-ackee{height:40px;animation-delay:.5s}.boxing-banner-chars img:last-child{animation-delay:1s}
+.boxing-banner-read{flex:none;max-width:4.6rem;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:#f0a81c;color:#22392e;font-family:var(--font-ui);font-size:10px;line-height:1.25;font-weight:800;padding:6px 8px;cursor:pointer;text-align:center}
+.boxing-banner-dismiss{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:rgba(255,255,255,.95);font-size:12px;font-weight:700;cursor:pointer}
+.boxing-banner-full{position:relative;border-top:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:12px 16px}
+.boxing-banner-full-in{max-width:42rem;margin:0 auto;text-align:center;font-size:14px;line-height:1.65}
+.boxing-banner-full-in p{margin:0 0 10px}.boxing-banner-full-in p:last-child{margin-bottom:0}
+.boxing-banner-full-in a{color:#ffd98a;font-weight:800;white-space:nowrap}
+.boxing-banner-full-title{font-family:var(--font-ui);font-size:16px;font-weight:800}
+.boxing-banner-vision{font-family:var(--font-ui);font-weight:800;letter-spacing:.02em;color:#ffd98a}
+@media (min-width:480px){.boxing-banner-chars{display:flex}}
+@media (min-width:640px){.boxing-banner-bar{gap:12px;padding:8px 16px}.boxing-banner-logo{height:44px;width:64px}.boxing-banner-text h2{font-size:18px}.boxing-banner-text p{font-size:14px}.boxing-banner-chars .cb-side{height:40px}.boxing-banner-chars .cb-ackee{height:44px}.boxing-banner-read{max-width:none;padding:6px 16px;font-size:14px;white-space:nowrap}.boxing-banner-full{padding:12px 24px}.boxing-banner-full-in{font-size:15px}.boxing-banner-full-title{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.boxing-banner,.boxing-sparkle,.boxing-banner-chars img{animation:none}}
 </style>
 </head>
 <body>
@@ -1280,30 +1273,35 @@ html{scroll-padding-top:104px}
 </header>
 
 
-<div class="wrap christmas-banner-wrap">
-  <section class="christmas-banner" id="christmasBanner" aria-label="Christmas greeting" data-christmas-banner="slim">
-    <div class="christmas-banner-bar">
-      <img class="christmas-banner-logo" src="assets/asset-001-a1c722e66b7d.png" alt="St. Anthony&rsquo;s Learning Transitions (SanTony) logo" />
-      <div class="christmas-banner-text">
-        <h2>&#127876; Merry Christmas from SanTony</h2>
+<div class="wrap boxing-banner-wrap">
+  <section class="boxing-banner" id="boxingBanner" aria-label="Boxing Day greeting" data-boxing-banner="slim">
+    <span class="boxing-sparkle" aria-hidden="true" style="left:6%;top:4px;font-size:11px;color:#f6c945">&#10022;</span>
+    <span class="boxing-sparkle" aria-hidden="true" style="left:38%;top:8px;font-size:9px;color:rgba(255,255,255,.9);animation-delay:.7s">&#10022;</span>
+    <span class="boxing-sparkle" aria-hidden="true" style="left:63%;top:4px;font-size:12px;color:#ffd98a;animation-delay:1.3s">&#10022;</span>
+    <span class="boxing-sparkle" aria-hidden="true" style="left:86%;top:8px;font-size:9px;color:rgba(255,255,255,.8);animation-delay:.4s">&#10022;</span>
+    <div class="boxing-banner-bar">
+      <img class="boxing-banner-logo" src="assets/asset-001-a1c722e66b7d.png" alt="St. Anthony&rsquo;s Learning Transitions (SanTony) logo" />
+      <div class="boxing-banner-text">
+        <h2>&#127873; Happy Boxing Day from SanTony &mdash;</h2>
         <p>Every Child. Every Mind. Every Possibility.</p>
       </div>
-      <div class="christmas-banner-chars" aria-hidden="true">
+      <div class="boxing-banner-chars" aria-hidden="true">
         <img class="cb-side" src="assets/asset-005-9b4dc52fca53.png" alt="" />
         <img class="cb-ackee" src="assets/asset-004-6d0c233ef2f1.png" alt="" />
         <img class="cb-side" src="assets/asset-006-a2ab85c68260.png" alt="" />
       </div>
-      <button type="button" class="christmas-banner-read" id="christmasBannerRead" aria-expanded="false" aria-controls="christmasBannerFull" aria-label="Read the full Christmas greeting">Read the greeting</button>
-      <button type="button" class="christmas-banner-dismiss" id="christmasBannerDismiss" aria-label="Dismiss Christmas greeting">&#10005;</button>
+      <button type="button" class="boxing-banner-read" id="boxingBannerRead" aria-expanded="false" aria-controls="boxingBannerFull" aria-label="Read the full Boxing Day greeting">Read the greeting</button>
+      <button type="button" class="boxing-banner-dismiss" id="boxingBannerDismiss" aria-label="Dismiss Boxing Day greeting">&#10005;</button>
     </div>
-    <div class="christmas-banner-full" id="christmasBannerFull" hidden>
-      <div class="christmas-banner-full-in">
-        <p class="christmas-banner-full-title">&#127876; Merry Christmas from St. Anthony&rsquo;s Learning Transitions (SanTony) &#127876;</p>
-        <p>Dear SanTony parents and students,</p>
-        <p>Warm greetings in this blessed Christmas season. As we celebrate the birth of Jesus Christ, we give thanks for every child, every parent and every family who learns and grows with us.</p>
-        <p>May your Christmas be filled with faith, love, peace and joy, and may the New Year open fresh possibilities for every young mind.</p>
-        <p class="christmas-banner-vision">Every Child. Every Mind. Every Possibility.</p>
-        <p>With gratitude and Christmas blessings,<br />Miss Ackee, Patty and Dumplin&rsquo;<br />St. Anthony&rsquo;s Learning Transitions (SanTony)<br />Nurturing Faith. Inspiring Learning. Building Character.</p>
+    <div class="boxing-banner-full" id="boxingBannerFull" hidden>
+      <div class="boxing-banner-full-in">
+        <p class="boxing-banner-full-title">&#127873; Happy Boxing Day from St. Anthony&rsquo;s Learning Transitions (SanTony) &#127873;</p>
+        <p>Dear SanTony Parents, Guardians and Students,</p>
+        <p>On this Boxing Day, we pause to say thank you. Thank you for every child who showed up ready to learn. To every parent and guardian who encouraged, prayed and persevered, and for every family who believes, as we do, that every mind holds possibility, an equally hearty, &ldquo;Thank You&rdquo; too.</p>
+        <p>As we rest, reflect and give thanks in this Christmas season, may your homes be filled with faith, love, peace and joy &mdash; and may the New Year open fresh possibilities for every young mind.</p>
+        <p>We look forward to learning with you again in the New Year. Our Easter Term begins January 8, 2027 at the usual time. To enquire, please email us at <a href="mailto:santony@jamaicapep.com">santony@jamaicapep.com</a>, call us on <a href="tel:+18765448709">876-544-8709</a> or message us on WhatsApp at <a href="https://wa.me/18768324969" target="_blank" rel="noreferrer">876-832-4969</a> and the team will confirm everything for you.</p>
+        <p class="boxing-banner-vision">Every Child. Every Mind. Every Possibility.</p>
+        <p>With gratitude and Boxing Day blessings,<br />The Jarrett&rsquo;, Miss Ackee, Patty and Dumplin&rsquo;<br />St. Anthony&rsquo;s Learning Transitions (SanTony)<br /><em>Nurturing Faith. Inspiring Learning. Building Character.</em></p>
       </div>
     </div>
   </section>
@@ -7216,20 +7214,20 @@ Support I am interested in: —</pre>
 
 <script>
 (function(){
-  var KEY='santony-christmas-greeting-2026-slim-dismissed';
-  var banner=document.getElementById('christmasBanner');
+  var KEY='santony-boxing-day-greeting-2026-dismissed';
+  var banner=document.getElementById('boxingBanner');
   if(!banner) return;
   try{ if(window.localStorage.getItem(KEY)==='1'){ banner.parentNode.style.display='none'; return; } }catch(e){}
-  var read=document.getElementById('christmasBannerRead');
-  var full=document.getElementById('christmasBannerFull');
+  var read=document.getElementById('boxingBannerRead');
+  var full=document.getElementById('boxingBannerFull');
   read.addEventListener('click',function(){
     var open=full.hidden;
     full.hidden=!open;
     read.textContent=open?'Show less':'Read the greeting';
     read.setAttribute('aria-expanded',open?'true':'false');
-    read.setAttribute('aria-label',open?'Show less of the Christmas greeting':'Read the full Christmas greeting');
+    read.setAttribute('aria-label',open?'Show less of the Boxing Day greeting':'Read the full Boxing Day greeting');
   });
-  document.getElementById('christmasBannerDismiss').addEventListener('click',function(){
+  document.getElementById('boxingBannerDismiss').addEventListener('click',function(){
     banner.parentNode.style.display='none';
     try{ window.localStorage.setItem(KEY,'1'); }catch(e){}
   });
