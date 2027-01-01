@@ -1224,6 +1224,29 @@ html{scroll-padding-top:104px}
 @media (min-width:480px){.boxing-banner-chars{display:flex}}
 @media (min-width:640px){.boxing-banner-bar{gap:12px;padding:8px 16px}.boxing-banner-logo{height:44px;width:64px}.boxing-banner-text h2{font-size:18px}.boxing-banner-text p{font-size:14px}.boxing-banner-chars .cb-side{height:40px}.boxing-banner-chars .cb-ackee{height:44px}.boxing-banner-read{max-width:none;padding:6px 16px;font-size:14px;white-space:nowrap}.boxing-banner-full{padding:12px 24px}.boxing-banner-full-in{font-size:15px}.boxing-banner-full-title{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.boxing-banner,.boxing-sparkle,.boxing-banner-chars img{animation:none}}
+/* PEPSmart: neuroinclusive learning supports (public development preview) */
+.pepsmart-landing{background:linear-gradient(155deg,#e8f4eb 0%,#f9fbff 68%);border-block:1px solid var(--line);scroll-margin-top:110px}
+.pepsmart-landing .section-head{max-width:820px}
+.pepsmart-landing .section-head h2{color:#185b43}
+.pepsmart-preview-status{display:inline-flex;align-items:center;gap:8px;background:#fff5dc;color:#6b4610;border:1px solid #e0b75e;border-radius:999px;padding:6px 14px;font-family:var(--font-ui);font-weight:700;font-size:.82rem;line-height:1.4;margin:0 0 14px}
+.pepsmart-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.pepsmart-support-card{background:#fff;border:1px solid #cddfd4;border-top:5px solid #2b7c58;border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(29,44,61,.045);min-width:0}
+.pepsmart-support-card:nth-child(3n+2){border-top-color:var(--blue)}
+.pepsmart-support-card:nth-child(3n){border-top-color:var(--orange-dark)}
+.pepsmart-support-card:last-child{grid-column:1/-1;border-top-color:#2b7c58}
+.pepsmart-support-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#e6f3e9;color:#185b43;margin-bottom:15px}
+.pepsmart-support-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pepsmart-support-card h3{font-size:1.15rem;color:var(--ink)}
+.pepsmart-support-card p{font-size:1rem;color:var(--muted);margin:10px 0 0}
+.pepsmart-landing-note{background:#fff;border-left:5px solid #2b7c58;border-radius:12px;padding:18px 20px;margin:20px 0;color:var(--ink)}
+.pepsmart-landing .btn-blue{background:#2148a3;color:#fff}
+.pepsmart-landing .btn-blue:hover{background:#193879}
+.pepsmart-event-callout{margin:24px 0;padding:18px 20px;border:1px solid #bdd6c4;border-radius:14px;background:#e6f3e9;color:var(--ink)}
+.pepsmart-event-callout strong{color:#185b43}
+.pepsmart-event-callout a{font-weight:800;color:#2148a3}
+@media(max-width:900px){.pepsmart-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pepsmart-support-grid{grid-template-columns:minmax(0,1fr)}.pepsmart-support-card{padding:18px}.pepsmart-landing-note,.pepsmart-event-callout{padding:16px}.pepsmart-landing{scroll-margin-top:100px}}
+
 </style>
 </head>
 <body>
@@ -1355,6 +1378,11 @@ html{scroll-padding-top:104px}
         <p>Our flagship programme: monthly Performance Task Camps for Grades 4 through 6 and Critical Thinking Clinics for Grade 6, on the last Saturday of every month. Next date: Saturday 30 January 2027 at 9:00 a.m. Jamaica time.</p>
         <p class="dir-cta">Visit the page &rarr;</p>
       </a>
+      <a class="directory-card" href="#pepsmart-every-mind">
+        <h3>PEPSmart: Designed for Every Mind</h3>
+        <p><strong>Coming soon:</strong> flexible, accessible and teacher-led Learning Supports are in development for SanTony&rsquo;s LIVE board.</p>
+        <p class="dir-cta">Explore planned supports &rarr;</p>
+      </a>
       <a class="directory-card" href="#five-areas">
         <h3>Five Learning Areas</h3>
         <p>Mathematics, Language Arts, Science, Social Studies and Critical Thinking &mdash; one goal: every child&rsquo;s success, step by step from Grade 3 to PEP and beyond.</p>
@@ -1401,6 +1429,58 @@ html{scroll-padding-top:104px}
         <p class="dir-cta">Visit the page &rarr;</p>
       </a>
     </div>
+  </div>
+</section>
+
+
+<!-- PEPSmart: public preview of neuroinclusive Learning Supports -->
+<section class="section pepsmart-landing" id="pepsmart-every-mind" data-page="top" aria-labelledby="pepsmartEveryMindTitle" data-pepsmart-marketing-status="coming-soon">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="pepsmart-preview-status">Coming soon &mdash; in development</span>
+      <p class="eyebrow">PEPSmart Learning Supports</p>
+      <h2 id="pepsmartEveryMindTitle">PEPSmart: Designed for Every Mind</h2>
+      <p>Every child learns differently. PEPSmart is being designed to combine personalised learning, flexible pacing, accessible tools and teacher oversight to help every learner reach their potential.</p>
+    </div>
+    <ul class="pepsmart-support-grid" aria-label="Seven planned Learning Supports">
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></div>
+        <h3>Focus mode</h3>
+        <p>One question at a time, a calmer screen and optional movement breaks to help learners stay engaged.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h7a3 3 0 0 1 3 3v11H6a3 3 0 0 1-3-3zm10 14h6a2 2 0 0 0 2-2V5h-5a3 3 0 0 0-3 3M7 9h2m-2 4h2"/></svg></div>
+        <h3>Reading support</h3>
+        <p>Read-aloud options, captions where available, and adjustable text size and spacing.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h4v-5h4v-5h4V5h4M17 5h3v3"/></svg></div>
+        <h3>Learning support</h3>
+        <p>Visual examples, step-by-step instructions, repetition and appropriately graduated hints.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M9 2h6"/></svg></div>
+        <h3>Flexible pacing</h3>
+        <p>Pause and resume practice, take breaks, and work without a compulsory countdown. Formal test accommodations remain teacher-led.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#e6f3e9"/><circle cx="15" cy="12" r="2" fill="#e6f3e9"/><circle cx="11" cy="18" r="2" fill="#e6f3e9"/></svg></div>
+        <h3>Personalised practice</h3>
+        <p>Recommend suitable practice from demonstrated learning needs, without labelling children or predicting a diagnosis.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 11l2 2 3-3"/></svg></div>
+        <h3>Teacher oversight</h3>
+        <p>Teachers review progress, approve appropriate accommodations and guide the next steps.</p>
+      </li>
+      <li class="pepsmart-support-card">
+        <div class="pepsmart-support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Privacy by design</h3>
+        <p>Plan to keep individual support information limited to authorised staff, with no automatic diagnosis or labelling of children.</p>
+      </li>
+    </ul>
+    <p class="pepsmart-landing-note"><strong>Different ways to learn. The same ambitious learning goals.</strong> We are developing these supports for everyday practice on SanTony&rsquo;s LIVE board, aligned with Jamaica&rsquo;s National Standards Curriculum (NSC). They are not yet available; formal assessments follow separate teacher-led rules.</p>
+    <a class="btn btn-blue" href="#enquire">Ask about PEPSmart Learning Supports <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -1473,6 +1553,7 @@ html{scroll-padding-top:104px}
     <p class="events-intro">Invest in more than a test score. Invest in your child&rsquo;s potential.</p>
     <p class="events-intro">Join Pickney PEP Up &mdash; Where Learning Becomes Mastery and Every Child Has the Opportunity to Shine!</p>
     <p class="events-cta" style="text-align:center;margin-top:24px"><a class="btn btn-primary" href="#enquire">Enrol Your Child in Pickney PEP Up!</a></p>
+    <p class="pepsmart-event-callout"><strong>Every child. Every mind. Every possibility.</strong> Our upcoming PEPSmart Learning Supports are being designed for diverse learners. <a href="#pepsmart-every-mind">Explore PEPSmart: Designed for Every Mind (coming soon).</a></p>
     <div class="events-grid">
       <div class="events-col">
         <h3>Upcoming Pickney Pep Up Dates</h3>
